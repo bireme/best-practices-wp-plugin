@@ -324,8 +324,13 @@ if(!class_exists('Best_Practices_Plugin')) {
                     if ($site_lang == $key) continue;
                     $search = ($site_lang != $default_language) ? $site_lang.'/'.$this->plugin_slug : $this->plugin_slug;
                     $replace = ($key != $default_language) ? $key.'/'.$this->plugin_slug : $this->plugin_slug;
-                    $url = str_replace($search, $replace, $_SERVER['REQUEST_URI']);
-                    $output .= "<li class=\"" . $value['classes'][2] . "\"><a href=\"" . $url . "\"><img src=\"" . $value['flag']. "\" title=\"" . $value['name'] . "\" alt=\"" . $value['name'] . "\" /> " . $value['name'] . "</a></li>\n";
+                    // Troca o idioma apenas no caminho; a query string é mantida sem alteração
+                    $request_uri = wp_unslash( $_SERVER['REQUEST_URI'] );
+                    $uri_parts   = explode( '?', $request_uri, 2 );
+                    $path        = str_replace( $search, $replace, $uri_parts[0] );
+                    $url         = isset( $uri_parts[1] ) ? $path . '?' . $uri_parts[1] : $path;
+
+                    $output .= '<li class="' . esc_attr( $value['classes'][2] ) . '"><a href="' . esc_url( $url ) . '"><img src="' . esc_url( $value['flag'] ) . '" title="' . esc_attr( $value['name'] ) . '" alt="' . esc_attr( $value['name'] ) . '" /> ' . esc_html( $value['name'] ) . "</a></li>\n";
                 endforeach;
                 $output .= "</ul>";
             }
