@@ -51,7 +51,7 @@ class Paginator{
                     if ($for_page != 1){
                         $this->output .= '<li><a href="' . esc_url( $page_url_params . '&page=' . $for_page ) . '" title="' . __('go to page','bp') . ' ' . $for_page . '">' .$for_page . '</a></li>';
                     }else{
-                        $this->output .= '<li> class="active"><a href="#">' . $for_page .'</a></li>';
+                        $this->output .= '<li class="active"><a href="#">' . $for_page .'</a></li>';
                     }
                 }
             }
