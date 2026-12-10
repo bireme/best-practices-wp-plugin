@@ -156,21 +156,6 @@ if ( empty($plugin_breadcrumb) ) $plugin_breadcrumb = get_bloginfo('name');
                 </div>
             <?php else : ?>
                 <div class="col-md-9">
-                    <div class="bpBtAction">
-                        <!-- AddThis Button BEGIN -->
-                        <div class="addthis_toolbox addthis_default_style addthis_32x32_style">
-                            <a class="addthis_button_facebook"></a>
-                            <a class="addthis_button_whatsapp"></a>
-                            <a class="addthis_button_twitter"></a>
-                            <a class="addthis_button_linkedin"></a>
-                            <a class="addthis_button_email"></a>
-                            <a class="addthis_button_print"></a>
-                            <a class="addthis_button_compact"></a>
-                        </div>
-                        <script type="text/javascript">var addthis_config = {"data_track_addressbar":false};</script>
-                        <script type="text/javascript" src="//s7.addthis.com/js/300/addthis_widget.js#pubid=<?php echo $bp_addthis_id; ?>"></script>
-                        <!-- AddThis Button END -->
-                    </div>
                     <div class="bp-data">
                         <h3><i class="fas fa-caret-right"></i><b><?php echo __('Basic Information', 'bp'); ?></b></h3><br />
                         <?php if ( $resource->introduction ): ?>
