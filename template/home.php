@@ -237,15 +237,15 @@ if ( empty($plugin_breadcrumb) ) $plugin_breadcrumb = get_bloginfo('name');
                                         <?php foreach ( $filter_values as $value ) :?>
                                             <tr>
                                                 <td>
-                                                    <input type="hidden" name="apply_filter" class="apply_filter" id="<?php echo md5($value) ?>" value='<?php echo $filter . ':"' . $value . '"'; ?>' >
+                                                    <input type="hidden" name="apply_filter" class="apply_filter" id="<?php echo md5($value) ?>" value='<?php echo esc_attr( $filter . ':"' . $value . '"' ); ?>' >
                                                     <span>
                                                         <?php
                                                             if (strpos($value, '^') !== false){
-                                                                echo print_lang_value($value, $lang);
+                                                                echo esc_html( print_lang_value($value, $lang, false) );
                                                             }elseif (array_key_exists($filter, $bp_texts)){
-                                                                echo translate_label($bp_texts, $value, $filter);
+                                                                echo esc_html( translate_label($bp_texts, $value, $filter) );
                                                             }else{
-                                                                echo $value;
+                                                                echo esc_html( $value );
                                                             }
                                                         ?>
                                                     </span>
@@ -291,27 +291,28 @@ if ( empty($plugin_breadcrumb) ) $plugin_breadcrumb = get_bloginfo('name');
                                             } else {
                                                 $filter_link = '?';
                                                 if ($query != ''){
-                                                    $filter_link .= 'q=' . $query . '&';
+                                                    $filter_link .= 'q=' . urlencode($query) . '&';
                                                 }
-                                                $filter_link .= 'filter=' . $filter_field . ':"' . $filter_value . '"';
+                                                $filter_param = $filter_field . ':"' . $filter_value . '"';
                                                 if ($user_filter != ''){
-                                                    $filter_link .= ' AND ' . $user_filter ;
+                                                    $filter_param .= ' AND ' . $user_filter;
                                                 }
+                                                $filter_link .= 'filter=' . urlencode($filter_param);
                                             }
                                         ?>
                                         <?php if ( strpos($filter_value, '^') !== false ): ?>
                                             <tr>
-                                                <td><a href='<?php echo $filter_link; ?>'><?php print_lang_value($filter_value, $lang); ?></a></td>
+                                                <td><a href='<?php echo esc_attr( $filter_link ); ?>'><?php print_lang_value($filter_value, $lang); ?></a></td>
                                                 <td width="35"><span class="badge badge-primary"><?php echo $filter_count; ?></span></td>
                                             </tr>
                                         <?php elseif ( array_key_exists($filter_field, $bp_texts) ): ?>
                                             <tr>
-                                                <td><a href='<?php echo $filter_link; ?>'><?php echo translate_label($bp_texts, $filter_value, $filter_field); ?></a></td>
+                                                <td><a href='<?php echo esc_attr( $filter_link ); ?>'><?php echo translate_label($bp_texts, $filter_value, $filter_field); ?></a></td>
                                                 <td width="35"><span class="badge badge-primary"><?php echo $filter_count; ?></span></td>
                                             </tr>
                                         <?php else: ?>
                                             <tr>
-                                                <td><a href='<?php echo $filter_link; ?>'><?php echo $filter_value; ?></a></td>
+                                                <td><a href='<?php echo esc_attr( $filter_link ); ?>'><?php echo $filter_value; ?></a></td>
                                                 <td width="35"><span class="badge badge-primary"><?php echo $filter_count; ?></span></td>
                                             </tr>
                                         <?php endif; ?>

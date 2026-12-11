@@ -68,7 +68,7 @@ $coop_modality = array(
 
 // $bp_service_request = $solr_service_url . '/solr/best-practices/select/?q=id:' . $resource_id . '&wt=json';
 
-$bp_service_request = $bp_service_url . '/api/bp/' . $resource_id . '?lang=' . $locale[$lang];
+$bp_service_request = $bp_service_url . '/api/bp/' . rawurlencode($resource_id) . '?lang=' . $locale[$lang];
 
 // echo "<pre>"; print_r($bp_service_request); echo "</pre>"; die();
 
