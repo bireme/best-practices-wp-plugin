@@ -15,7 +15,7 @@ $lang_dir = substr($site_language,0,2);
 
 $query       = ( isset($_GET['s']) ? sanitize_text_field($_GET['s']) : sanitize_text_field($_GET['q']) );
 $user_filter = stripslashes(sanitize_text_field($_GET['filter']));
-$page        = ( isset($_GET['page']) ? sanitize_text_field($_GET['page']) : 1 );
+$page        = ( isset($_GET['page']) ? max( 1, absint( $_GET['page'] ) ) : 1 );
 $total       = 0;
 $count       = 10;
 $filter      = '';
@@ -49,9 +49,9 @@ $page_url_params = home_url($bp_plugin_slug) . '?q=' . urlencode($query) . '&fil
 ?>
 <rss version="2.0">
     <channel>
-        <title><?php _e('Good Practices records', 'bp') ?> <?php echo ($query != '' ? '|' . $query : '') ?></title>
+        <title><?php _e('Good Practices records', 'bp') ?> <?php echo ($query != '' ? '|' . esc_html($query) : '') ?></title>
         <link><?php echo htmlspecialchars($page_url_params) ?></link>
-        <description><?php echo $query ?></description>
+        <description><?php echo esc_html($query) ?></description>
         <lastBuildDate><?php echo date_format(date_create(), 'D, d M Y H:i:s T');?></lastBuildDate>
         <?php
             foreach ( $docs_list as $doc ) {
