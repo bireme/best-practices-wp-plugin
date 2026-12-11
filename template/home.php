@@ -32,10 +32,10 @@ $query = stripslashes( trim($query) );
 $query = ( $query ) ? $query : '*:*';
 
 $user_filter = stripslashes(sanitize_text_field($_GET['filter']));
-$page   = ( !empty($_GET['page'] ) ? sanitize_text_field($_GET['page']) : 1 );
+$page   = ( !empty($_GET['page'] ) ? max( 1, absint( $_GET['page'] ) ) : 1 );
 $format = ( !empty($_GET['format'] ) ? sanitize_text_field($_GET['format']) : 'summary' );
 $sort   = ( !empty($_GET['sort'] ) ? $order[sanitize_text_field($_GET['sort'])] : '');
-$count  = ( !empty($_GET['count'] ) ? sanitize_text_field($_GET['count']) : 10 );
+$count  = ( !empty($_GET['count'] ) ? min( max( 1, absint( $_GET['count'] ) ), 100 ) : 10 );
 $total  = 0;
 $filter = '';
 
@@ -107,9 +107,9 @@ if ($response){
 }
 */
 
-$params  = !empty($format) ? '&format=' . $format : '';
+$params  = !empty($format) ? '&format=' . urlencode($format) : '';
 $params .= !empty($count) ? '&count=' . $count : '';
-$params .= !empty($_GET['sort']) ? '&sort=' . sanitize_text_field($_GET['sort']) : '';
+$params .= !empty($_GET['sort']) ? '&sort=' . urlencode(sanitize_text_field($_GET['sort'])) : '';
 
 $page_url_params = real_site_url($bp_plugin_slug) . '?q=' . urlencode($query) . '&filter=' . urlencode($user_filter) . $params;
 $feed_url = real_site_url($bp_plugin_slug) . 'best-practices-feed?q=' . urlencode($query) . '&filter=' . urlencode($filter);
